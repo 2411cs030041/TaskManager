@@ -1,0 +1,42 @@
+[
+    {
+        "title": "Learn JavaScript ES6",
+        "description": "Practice let, const, arrow functions and modules.",
+        "priority": "High",
+        "category": "Personal",
+        "dueDate": "2026-07-15",
+        "status": "Pending"
+    },
+    {
+        "title": "Complete Mini Project",
+        "description": "Finish Task Manager Pro project.",
+        "priority": "High",
+        "category": "Office",
+        "dueDate": "2026-07-18",
+        "status": "Pending"
+    },
+    {
+        "title": "Study Async Await",
+        "description": "Learn Fetch API and async programming.",
+        "priority": "Medium",
+        "category": "Personal",
+        "dueDate": "2026-07-20",
+        "status": "Pending"
+    },
+    {
+        "title": "Prepare Presentation",
+        "description": "Create PPT for project review.",
+        "priority": "Medium",
+        "category": "Office",
+        "dueDate": "2026-07-21",
+        "status": "Pending"
+    },
+    {
+        "title": "Revise DOM",
+        "description": "Practice DOM manipulation examples.",
+        "priority": "Low",
+        "category": "Personal",
+        "dueDate": "2026-07-25",
+        "status": "Pending"
+    }
+]

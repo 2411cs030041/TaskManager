@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Manager Pro</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            <i class="fa-solid fa-list-check"></i>
+            <h1>Task Manager Pro</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </header>
+
+    <!-- Main Container -->
+
+    <main class="container">
+
+        <!-- Left Panel -->
+
+        <section class="left-panel">
+
+            <div class="card">
+
+                <h2>Create Task</h2>
+
+                <div class="form-group">
+
+                    <label>Task Title</label>
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter Task Title">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="taskDescription"
+                        rows="4"
+                        placeholder="Enter Description"></textarea>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="form-group">
+
+                        <label>Category</label>
+
+                        <select id="taskType">
+
+                            <option value="Personal">Personal</option>
+
+                            <option value="Office">Office</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Priority</label>
+
+                        <select id="priority">
+
+                            <option value="High">High</option>
+
+                            <option value="Medium">Medium</option>
+
+                            <option value="Low">Low</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="form-group">
+
+                        <label>Due Date</label>
+
+                        <input
+                            type="date"
+                            id="dueDate">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Status</label>
+
+                        <select id="status">
+
+                            <option value="Pending">Pending</option>
+
+                            <option value="Completed">Completed</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button id="addTaskBtn" class="btn primary">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Task
+
+                    </button>
+
+                    <button id="updateTaskBtn" class="btn success">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Update
+
+                    </button>
+
+                    <button id="clearBtn" class="btn danger">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+
+            <div class="card">
+
+                <h2>Statistics</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-box">
+
+                        <h3 id="totalTasks">0</h3>
+
+                        <p>Total</p>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h3 id="completedTasks">0</h3>
+
+                        <p>Completed</p>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h3 id="pendingTasks">0</h3>
+
+                        <p>Pending</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Right Panel -->
+
+        <section class="right-panel">
+
+            <!-- Search -->
+
+            <div class="card">
+
+                <div class="toolbar">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search Task...">
+
+                    <select id="filterPriority">
+
+                        <option value="All">All Priorities</option>
+
+                        <option value="High">High</option>
+
+                        <option value="Medium">Medium</option>
+
+                        <option value="Low">Low</option>
+
+                    </select>
+
+                    <select id="filterCategory">
+
+                        <option value="All">All Categories</option>
+
+                        <option value="Personal">Personal</option>
+
+                        <option value="Office">Office</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Loader -->
+
+            <div
+                id="loader"
+                class="loader">
+
+                Loading...
+
+            </div>
+
+            <!-- Task List -->
+
+            <div class="card">
+
+                <h2>Your Tasks</h2>
+
+                <div id="taskList" class="task-list">
+
+                </div>
+
+            </div>
+
+            <!-- Import Export -->
+
+            <div class="card">
+
+                <div class="button-group">
+
+                    <button
+                        id="exportBtn"
+                        class="btn info">
+
+                        <i class="fa-solid fa-file-export"></i>
+
+                        Export JSON
+
+                    </button>
+
+                    <label
+                        for="importFile"
+                        class="btn warning">
+
+                        <i class="fa-solid fa-file-import"></i>
+
+                        Import JSON
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="importFile"
+                        accept=".json"
+                        hidden>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Task Manager Pro | Advanced JavaScript Mini Project
+
+        </p>
+
+    </footer>
+
+    <!-- Main JS -->
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
